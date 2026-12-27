@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+
+<title>My Test App</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+  padding: 25px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+.card {
+  background: #1f2937;
+  padding: 25px;
+  border-radius: 18px;
+  margin-top: 25px;
+}
+
+h1 {
+  font-size: 35px;
+}
+
+.counter {
+  font-size: 55px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.reset {
+  background: #374151;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p>📱 PWA TEST • VERSION 1.0</p>
+
+  <h1>My Test App</h1>
+
+  <p>Your first website turned into an application.</p>
+
+  <div class="card">
+    <p>TEST COUNTER</p>
+
+    <div class="counter" id="count">0</div>
+
+    <button onclick="increase()">
+      Increase Counter +
+    </button>
+
+    <button class="reset" onclick="reset()">
+      Reset
+    </button>
+  </div>
+
+</div>
+
+<script>
+let count = 0;
+
+function increase() {
+  count++;
+  document.getElementById("count").textContent = count;
+}
+
+function reset() {
+  count = 0;
+  document.getElementById("count").textContent = count;
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
+
+</body>
+</html>
